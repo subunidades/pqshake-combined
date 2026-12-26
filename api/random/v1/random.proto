@@ -1,0 +1,15 @@
+syntax = "proto3";
+package random;
+option go_package = "github.com/subunidades/pqshake/api/random/v1;randomv1";
+
+service Random {
+  rpc Integers (IntegersRequest) returns (IntegersReply);
+}
+message IntegersRequest {
+  int32 n = 1;
+  int32 min = 2;
+  int32 max = 3;
+}
+message IntegersReply {
+  repeated int32 data = 1;
+}
