@@ -18,7 +18,7 @@ Three repos in one: `pqshake`, `pqrand` and `grpc-pqmtls-demo`.
 
 Needs Go 1.27+.
 
-    go mod tidy                     # once; creates go.sum
+    go mod tidy
     go test ./...
     go run ./cmd/pq certs           # once
     export PQ_TOKEN="$(openssl rand -hex 32)"
