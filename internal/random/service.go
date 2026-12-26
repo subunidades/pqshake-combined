@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"log"
 
-	pb "github.com/subunidades/pqshake/api/random/v1"
+	pb "github.com/subunidades/pqshake-combined/api/random/v1"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

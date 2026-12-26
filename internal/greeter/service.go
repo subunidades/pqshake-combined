@@ -4,7 +4,7 @@ package greeter
 import (
 	"context"
 
-	pb "github.com/subunidades/pqshake/api/greeter/v1"
+	pb "github.com/subunidades/pqshake-combined/api/greeter/v1"
 )
 
 // Service implements the Greeter gRPC service.

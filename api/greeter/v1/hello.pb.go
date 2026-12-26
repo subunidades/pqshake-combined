@@ -120,7 +120,7 @@ const file_api_greeter_v1_hello_proto_rawDesc = "" +
 	"HelloReply\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage2=\n" +
 	"\aGreeter\x122\n" +
-	"\bSayHello\x12\x13.hello.HelloRequest\x1a\x11.hello.HelloReplyB9Z7github.com/subunidades/pqshake/api/greeter/v1;greeterv1b\x06proto3"
+	"\bSayHello\x12\x13.hello.HelloRequest\x1a\x11.hello.HelloReplyBBZ@github.com/subunidades/pqshake-combined/api/greeter/v1;greeterv1b\x06proto3"
 
 var (
 	file_api_greeter_v1_hello_proto_rawDescOnce sync.Once

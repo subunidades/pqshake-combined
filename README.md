@@ -1,21 +1,18 @@
-# pqshake
+# pqshake-combined
 
-Two gRPC services, random integers and a hello demo, over post-quantum mutual TLS.
+Three repos in one: `pqshake`, `pqrand` and `grpc-pqmtls-demo`.
 
-## Design
+## The pattern: one core, pluggable services, one entry point
 
-Ports and adapters: one security core, pluggable services, one entry point.
+    request -> pqsec (mTLS) -> auth (policy) -> service
 
-    request -> pqsec (mTLS) -> auth (policy) -> service -> source
-
-| Path | Job |
-|---|---|
-| `pqsec/` | TLS 1.3, SecP384r1+ML-KEM-1024, ML-DSA-87. Standard library only |
-| `internal/auth/` | Deny-by-default access policy |
-| `internal/random/` | Random service; local and RANDOM.ORG sources |
-| `internal/greeter/` | Hello demo |
-| `api/` | `.proto` files and generated code |
-| `cmd/pq/` | Wiring and command line |
+| Layer | Path | Rule |
+|---|---|---|
+| Core (from `pqshake`) | `pqsec/` | Secures the connection. Standard library only |
+| Policy | `internal/auth/` | Decides who gets in. Unlisted methods are refused |
+| Services (from `pqrand` and the demo) | `internal/random/`, `internal/greeter/` | Do their own job; know nothing about TLS |
+| Contracts | `api/` | `.proto` files and generated code |
+| Entry point | `cmd/pq/` | The only place that wires everything together |
 
 ## Run
 
@@ -50,20 +47,13 @@ To reissue, delete `certs/` and run it again.
 
 To regenerate code:
 
-    protoc --go_out=. --go_opt=module=github.com/subunidades/pqshake \
-      --go-grpc_out=. --go-grpc_opt=module=github.com/subunidades/pqshake \
+    protoc --go_out=. --go_opt=module=github.com/subunidades/pqshake-combined \
+      --go-grpc_out=. --go-grpc_opt=module=github.com/subunidades/pqshake-combined \
       api/random/v1/random.proto api/greeter/v1/hello.proto
-
-## Rollout
-
-1. Push this to a new branch of `pqshake`; `go mod tidy && go test ./...` must pass. Commit `go.sum`.
-2. Review and merge. The new layout replaces the library's root files.
-3. Move users to `cmd/pq` and issue new certificates.
-4. Point the `pqrand` and `grpc-pqmtls-demo` READMEs here, then archive them.
 
 ## Changes from the old repos
 
-- Import path is now `github.com/subunidades/pqshake/pqsec`.
+- Import path is now `github.com/subunidades/pqshake-combined/pqsec`.
 - The demo token comes from `PQ_TOKEN`, not a hardcoded value, and needs the `Bearer ` prefix.
 - The greeter now listens on localhost only and requires the `demo-client` certificate.
 - RANDOM.ORG values are range-checked, and waiting requests can be cancelled.

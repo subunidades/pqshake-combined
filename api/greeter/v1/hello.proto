@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package hello;
 
-option go_package = "github.com/subunidades/pqshake/api/greeter/v1;greeterv1";
+option go_package = "github.com/subunidades/pqshake-combined/api/greeter/v1;greeterv1";
 
 service Greeter {
   rpc SayHello (HelloRequest) returns (HelloReply);

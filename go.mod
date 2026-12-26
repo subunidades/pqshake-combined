@@ -1,4 +1,4 @@
-module github.com/subunidades/pqshake
+module github.com/subunidades/pqshake-combined
 
 go 1.27
 

@@ -1,6 +1,6 @@
 syntax = "proto3";
 package random;
-option go_package = "github.com/subunidades/pqshake/api/random/v1;randomv1";
+option go_package = "github.com/subunidades/pqshake-combined/api/random/v1;randomv1";
 
 service Random {
   rpc Integers (IntegersRequest) returns (IntegersReply);

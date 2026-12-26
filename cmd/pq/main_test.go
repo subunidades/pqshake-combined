@@ -5,10 +5,10 @@ import (
 	"net"
 	"testing"
 
-	greeterpb "github.com/subunidades/pqshake/api/greeter/v1"
-	randompb "github.com/subunidades/pqshake/api/random/v1"
-	"github.com/subunidades/pqshake/internal/random"
-	"github.com/subunidades/pqshake/pqsec"
+	greeterpb "github.com/subunidades/pqshake-combined/api/greeter/v1"
+	randompb "github.com/subunidades/pqshake-combined/api/random/v1"
+	"github.com/subunidades/pqshake-combined/internal/random"
+	"github.com/subunidades/pqshake-combined/pqsec"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"

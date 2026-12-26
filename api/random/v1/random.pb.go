@@ -137,7 +137,7 @@ const file_api_random_v1_random_proto_rawDesc = "" +
 	"\rIntegersReply\x12\x12\n" +
 	"\x04data\x18\x01 \x03(\x05R\x04data2D\n" +
 	"\x06Random\x12:\n" +
-	"\bIntegers\x12\x17.random.IntegersRequest\x1a\x15.random.IntegersReplyB7Z5github.com/subunidades/pqshake/api/random/v1;randomv1b\x06proto3"
+	"\bIntegers\x12\x17.random.IntegersRequest\x1a\x15.random.IntegersReplyB@Z>github.com/subunidades/pqshake-combined/api/random/v1;randomv1b\x06proto3"
 
 var (
 	file_api_random_v1_random_proto_rawDescOnce sync.Once
